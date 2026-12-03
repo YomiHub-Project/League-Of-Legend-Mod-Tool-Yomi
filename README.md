@@ -1,41 +1,124 @@
-# League of Legends Mod Tool — Yomi
+<p align="center">
+  <a href="https://github.com/YomiHub-Project/Yomi-Game-Mode"><img width=120px height=120px src="https://raw.githubusercontent.com/YomiHub-Project/Yomi-Logo/main/Yomi-Game%20Mode.png" alt="Yomi-Game Mod Launcher"></a>
+  <img width=96px height=96px src="https://yomihub-project.github.io/Yomi-Website/game-mod/icons/lol.png" alt="League of Legends">
+</p>
 
-Tài liệu và công cụ tham khảo cho mod League of Legends trong hệ sinh thái [Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode).
+<h3 align="center">League-Of-Legend-Mod-Tool-Yomi</h3>
 
-## Nội dung / Contents
+<div align="center">
 
-- [Giới thiệu / About](#giới-thiệu--about)
-- [Bắt đầu / Getting started](#bắt-đầu--getting-started)
-- [Sử dụng / Usage](#sử-dụng--usage)
-- [Tác giả / Authors](#tác-giả--authors)
-- [Giấy phép / License](#giấy-phép--license)
+[![Status](https://img.shields.io/badge/status-active-success.svg)]()
+[![Extension](https://img.shields.io/badge/extension-lol%201.1.0-blue.svg)](extension.json)
+[![Launcher](https://img.shields.io/badge/launcher-%E2%89%A5%200.1.0-orange.svg)](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
-## Giới thiệu / About
+</div>
 
-Công cụ chính dự kiến cho extension là [cslol-manager của LeagueToolkit](https://github.com/LeagueToolkit/cslol-manager), tải từ bản phát hành của tác giả. Thư mục `siu_434-lite` là công cụ cũ dành cho client năm 2013, chỉ giữ để tham khảo, không phải công cụ tích hợp vào launcher.
+---
 
-The planned extension uses LeagueToolkit's cslol-manager as its primary tool. The legacy `siu_434-lite` directory is retained for reference only and is not integrated into the launcher.
+<p align="center"> Extension <b>League of Legends</b> cho <a href="https://github.com/YomiHub-Project/Yomi-Game-Mode">Yomi-Game Mod Launcher</a>: Quản lý mod skin League of Legends qua cslol-manager (LeagueToolkit): chọn cslol-manager.exe làm "file game", mod .fantome/.zip được đặt vào installed\<tên mod>\, bật mod và bấm Run trong cslol-manager.
+    <br> League of Legends extension for Yomi-Game Mod Launcher: League of Legends skin mods through cslol-manager (LeagueToolkit): pick cslol-manager.exe as the "game file", .fantome/.zip mods go into installed\<mod name>\, tick the mod and press Run in cslol-manager.
+</p>
 
-**Cảnh báo / Warning:** Mod skin có thể vi phạm điều khoản Riot và dẫn đến xử lý tài khoản. Hãy xem điều khoản hiện hành; bạn tự chịu rủi ro. Skin mods may violate Riot's terms and lead to account penalties; check current terms and use at your own risk.
+## 📝 Mục lục / Table of Contents
+- [Giới thiệu / About](#about)
+- [Cấu trúc gói 0.1.0 / Package layout](#package)
+- [Bắt đầu / Getting Started](#getting_started)
+- [Sử dụng / Usage](#usage)
+- [Kiểm thử / Running the tests](#tests)
+- [Phát hành / Deployment](#deployment)
+- [Xây dựng bằng / Built Using](#built_using)
+- [Đóng góp / Contributing](#contributing)
+- [Tác giả / Authors](#authors)
+- [Ghi nhận / Acknowledgements](#acknowledgement)
 
-## Bắt đầu / Getting started
+## 🧐 Giới thiệu / About <a name = "about"></a>
+Mỗi game trong Yomi-Game Mod Launcher là một *extension* (mô hình kho extension của Aniyomi / Mangayomi / Nekoyomi). Extension **không nhúng sẵn** trong app: launcher đọc danh mục từ [Yomi-Website / game-mod](https://yomihub-project.github.io/Yomi-Website/game-mod/) rồi tải `extension.json` và các tệp dữ liệu từ kho này.
 
-Cần Windows, League of Legends và phiên bản cslol-manager phù hợp; tải và làm theo hướng dẫn tại trang phát hành chính thức. Extension Yomi 0.0.9 được lên kế hoạch, không nên giả định đã phát hành.
+| | |
+|---|---|
+| Mã extension | `lol` |
+| Phiên bản | `1.1.0` (cần launcher ≥ `0.0.9`; gói dữ liệu dùng từ `0.1.0`) |
+| Kiểu mod | Mod asset (chép đè tệp game, có sao lưu) |
+| Tệp game | `cslol-manager.exe` |
+| Nguồn tìm mod | [Nexus Mods](https://www.nexusmods.com/leagueoflegends), [RuneForge](https://www.runeforge.io/) |
 
-Use Windows, League of Legends and a compatible cslol-manager release; follow its upstream instructions. The Yomi 0.0.9 extension is planned, not necessarily released.
+> ⚠️ Mod skin chỉ hiển thị phía bạn nhưng vẫn trái Điều khoản của Riot Games; tự chịu rủi ro về tài khoản. Không dùng mod ảnh hưởng gameplay.
 
-## Sử dụng / Usage
+- Chỉ hỗ trợ **mod hình ảnh/skin**. Không có bot, macro, chỉnh bộ nhớ, vượt anti-cheat hay gian lận.
 
-cslol-manager quản lý mod `.fantome`, `.wad.client`, `.zip` và profile theo tài liệu của công cụ. Không dùng SIU cũ với client hiện đại.
+## 📦 Cấu trúc gói 0.1.0 / Package layout <a name = "package"></a>
+| Thư mục | Nội dung |
+|---|---|
+| `extension.json` | mô tả game + `files[]` (đường dẫn, SHA-256, kích thước, URL ghim theo commit) + `code{}` |
+| `data/` | dữ liệu riêng game (bảng nhân vật, bảng sửa hash, bảng sửa mod…) và `menu_mods.json` (chuẩn Menu Mods 51 mục, giống hệt ở mọi extension) |
+| `src/windows/` | mã C++ riêng game (game này chỉ dùng engine chung của lõi app) — build lấy về theo `extensions.lock` |
+| `src/android/` | phần Kotlin riêng game cho app Android (khi có) |
 
-Use cslol-manager's documentation for `.fantome`, `.wad.client`, `.zip` mods and profiles. Do not use the legacy SIU with modern clients.
+**Chống trùng lặp khi tải:** app lưu mỗi tệp đúng **một lần** trong kho nội dung theo SHA-256 (`Data\Extensions\store\<aa>\<sha256>`). Tệp đã có (cùng SHA-256, từ extension khác hoặc bản trước) không tải lại; cập nhật extension chỉ tải tệp đã đổi; gỡ extension chỉ xoá tệp không còn extension nào dùng.
 
-## Tác giả / Authors
+| Tệp | Vai trò | Kích thước | SHA-256 |
+|---|---|---|---|
+| `data/menu_mods.json` | menu | 2,520 B | `d7a21d0e29c1…` |
 
-- [YomiHub-Project](https://github.com/YomiHub-Project) — repository và tích hợp Yomi.
-- [LeagueToolkit](https://github.com/LeagueToolkit/cslol-manager) — cslol-manager (GPL-3.0).
-- Greg Hendrickson — Skin Installer Ultimate, theo `siu_434-lite/License - Skin Installer Ultimate.txt`; xem các tệp giấy phép đi kèm cho các thành phần khác.
+Mã nguồn ghim: `YomiHub-Project/League-Of-Legend-Mod-Tool-Yomi@fadf075585`.
+
+## 🏁 Bắt đầu / Getting Started <a name = "getting_started"></a>
+### Yêu cầu / Prerequisites
+- [Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases/latest) ≥ `0.1.0` (Windows 7 SP1+ x86/x64, Windows 10+ ARM64, Android 6.0+, Linux qua Wine/Proton).
+- Đã cài League of Legends.
+
+### Cài đặt / Installing
+1. Mở launcher → **Cài đặt → Extension → Kho Extension** → chọn **League of Legends** → **Cài đặt**.
+2. Hoặc **Thêm Repo Extension** → dán `YomiHub-Project/League-Of-Legend-Mod-Tool-Yomi` (hoặc link website `https://yomihub-project.github.io/Yomi-Website/game-mod/`).
+
+Open the launcher → **Settings → Extensions → Extension catalog** → **League of Legends** → **Install**, or **Add extension repo** → `YomiHub-Project/League-Of-Legend-Mod-Tool-Yomi`.
+
+## 🎈 Sử dụng / Usage <a name="usage"></a>
+1. Chọn **League of Legends** ở thanh bên → **Tự dò game** hoặc **Chọn file game**.
+2. **Nhập mod** (.zip/.7z/.rar/.tar/.gz/.xz/.cab/.iso, tệp chia phần, thư mục) hoặc **Tìm mod** ngay trong app (trình duyệt trong app trên Windows 10+/Android).
+3. Menu Mods 51 mục giống nhau ở mọi game: bật/tắt, preset, playlist, Mod Menu (Skin), sửa skin sau cập nhật game, kiểm tra cập nhật mod…
+4. Bật/tắt extension: **Cài đặt → Extension** (mod được giữ nguyên).
+
+**Công cụ (game tương ứng):**
+- [Tải cslol-manager (LeagueToolkit)](https://github.com/LeagueToolkit/cslol-manager/releases)
+- [Mod skin trên RuneForge](https://www.runeforge.io/)
+- [Repo extension LoL (dữ liệu + hướng dẫn)](https://github.com/YomiHub-Project/League-Of-Legend-Mod-Tool-Yomi)
+
+> ⚠️ Mod có thể vi phạm điều khoản dịch vụ của game. Người dùng tự chịu rủi ro với tài khoản của mình.
+
+## 🔧 Kiểm thử / Running the tests <a name = "tests"></a>
+Launcher kiểm tra `extension.json` khi cài (JSON hợp lệ, `id` an toàn, tên exe không chứa đường dẫn, `files[]`: đường dẫn tương đối an toàn, SHA-256 64 hex, URL https) và kiểm SHA-256 từng tệp sau khi tải. Kiểm thử tự động: `YomiGameModLauncher.exe --selftest --exit` (mục v10 + ExtStore).
+
+## 🚀 Phát hành / Deployment <a name = "deployment"></a>
+Sửa `data/` hoặc `src/` → push → chạy `tools_src/make_ext_packages.py manifest` trong repo [Yomi-Game-Mode](https://github.com/YomiHub-Project/Yomi-Game-Mode) (ghi lại `files[]` theo commit mới, tăng `version`, cập nhật `extensions.lock` và danh mục Yomi-Website) → push. Launcher hiện **"Có bản cập nhật"**.
+
+## ⛏️ Xây dựng bằng / Built Using <a name = "built_using"></a>
+- JSON — [Hướng dẫn tạo Extension](https://github.com/YomiHub-Project/Yomi-Game-Mode/blob/main/docs/EXTENSION_GUIDE.md)
+- [Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode) — C++17 / Win32 native (Windows), Kotlin / Jetpack Compose (Android)
+
+## 🤝 Đóng góp / Contributing <a name = "contributing"></a>
+Mở issue hoặc pull request. Giữ nguyên tắc: chỉ mod hình ảnh, không gian lận, không đóng gói tài sản thương hiệu.
+
+## ✍️ Tác giả / Authors <a name = "authors"></a>
+- [YomiHub-Project](https://github.com/YomiHub-Project) — Publisher: **Yomi-Project** (extension, manifest, launcher).
+- Tác giả các dự án GitHub liên quan tới game này / Authors of the related GitHub projects:
+  - [Dcatna/LoLModManager](https://github.com/Dcatna/LoLModManager) — tác giả **Dcatna**, giấy phép Không có LICENSE (tham khảo: tham khảo trình quản lý mod LoL)
+  - [LeagueToolkit/LeagueToolkit](https://github.com/LeagueToolkit/LeagueToolkit) — tác giả **LeagueToolkit**, giấy phép GPL-3.0 (tham khảo: tham khảo định dạng WAD/.fantome)
+  - [LeagueToolkit/cslol-manager](https://github.com/LeagueToolkit/cslol-manager) — tác giả **LeagueToolkit**, giấy phép GPL-3.0 (đã tích hợp: trình cài mod LoL mà extension lol dùng làm "tệp game"; mod .fantome/.zip vào installed\<mod>\META,WAD)
+  - [LeagueToolkit/league-mod](https://github.com/LeagueToolkit/league-mod) — tác giả **LeagueToolkit**, giấy phép Apache-2.0 (tham khảo: tham khảo cấu trúc gói mod LoL)
+  - [LeagueToolkit/ltk-manager](https://github.com/LeagueToolkit/ltk-manager) — tác giả **LeagueToolkit**, giấy phép GPL-3.0 (tham khảo: tham khảo định dạng mod và quản lý profile)
+  - [Pupix/rift-explorer](https://github.com/Pupix/rift-explorer) — tác giả **Pupix**, giấy phép MIT (tham khảo: công cụ xem LCU API, không dùng)
+  - [SilvVF/LoLModManager](https://github.com/SilvVF/LoLModManager) — tác giả **SilvVF**, giấy phép Không có LICENSE (tham khảo: tham khảo trình quản lý mod LoL)
+  - [YomiHub-Project/League-Of-Legend-Mod-Tool-Yomi](https://github.com/YomiHub-Project/League-Of-Legend-Mod-Tool-Yomi) — tác giả **YomiHub-Project**, giấy phép GPL-3.0 (đã tích hợp: repo extension lol của dự án)
+  - [claudiowilson/LeagueJS](https://github.com/claudiowilson/LeagueJS) — tác giả **claudiowilson**, giấy phép MIT (tham khảo: thư viện Riot API, không dùng cho mod)
+  - [darkseal-org/lol-skins](https://github.com/darkseal-org/lol-skins) — tác giả **darkseal-org**, giấy phép Không có LICENSE (tham khảo: kho skin tham khảo; không đóng gói (tài sản Riot))
+- Danh sách đầy đủ (gồm dự án không tích hợp và lý do): **[CREDITS.md](CREDITS.md)**.
+
+## 🎉 Ghi nhận / Acknowledgements <a name = "acknowledgement"></a>
+- Mô hình extension: aniyomiorg/aniyomi, kodjodevf/mangayomi, Seguaz/Nekoyomi. Quản lý mod: SpectrumQT/XXMI-Launcher, SilvVF/HoyoModManagerGo, jpbhatt21 & uyujkk/Integrated Mod Manager, Nexus-Mods/NexusMods.App.
+- Website: [Yomi-Website](https://yomihub-project.github.io/Yomi-Website/game-mod/) · [Tải về](https://yomihub-project.github.io/Yomi-Website/game-mod/download.html) · [Hướng dẫn](https://yomihub-project.github.io/Yomi-Website/game-mod/guide.html).
+- Tên, logo và nhãn hiệu game thuộc về chủ sở hữu tương ứng; dự án không liên kết với nhà phát hành.
 
 ## Giấy phép / License
-
-Xem [LICENSE](LICENSE) của repository và giấy phép riêng của từng công cụ. Các quyền và nhãn hiệu của League of Legends thuộc chủ sở hữu tương ứng; dự án này không liên kết với Riot Games.
+GPL-3.0 — xem [LICENSE](LICENSE).
